@@ -13,6 +13,9 @@
 <link rel="stylesheet" href="shared/fonts/hanken-grotesk.css">
 <link rel="stylesheet" href="shared/base.css">
 <style>
+/* screen height; older phones use the plain unit */
+:root{--h:1vh}
+@supports (height:1svh){:root{--h:1svh}}
 :root{--royal:#142c9c;--royal-deep:#0c1c66;--line:#dccb9d;--paper:#fdfdfc}
 body{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:400;letter-spacing:-.003em}
 h1,h2,h3,.brand,.say li,.names th{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;letter-spacing:-.018em;line-height:1.02}
@@ -33,12 +36,12 @@ h2{font-size:clamp(2.7rem,5.6vw,6rem)}
 .brand{font-size:1.9rem;text-decoration:none;letter-spacing:-.01em}
 
 /* arrival */
-.arrive{height:330svh;position:relative}
-.stage{position:sticky;top:0;height:100svh;min-height:34rem;overflow:hidden;background:#eef0f4}
+.arrive{height:calc(330*var(--h));position:relative}
+.stage{position:sticky;top:0;height:calc(100*var(--h));min-height:34rem;overflow:hidden;background:#eef0f4}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage .motes{pointer-events:none;z-index:4}
 .copy{position:absolute;z-index:4;left:var(--edge);top:51%;translate:0 -50%;width:min(47vw,56rem)}
-.copy h1{font-size:clamp(3.4rem,min(7.9vw,15svh),9.2rem);line-height:.94;letter-spacing:-.03em}
+.copy h1{font-size:clamp(3.4rem,min(7.9vw,calc(15*var(--h))),9.2rem);line-height:.94;letter-spacing:-.03em}
 .copy p{margin:1.7rem 0 2.3rem;max-width:32ch;font-size:1.16em;color:#39415f}
 .inside{position:absolute;z-index:4;inset:0;display:grid;place-content:center;text-align:center;padding:var(--edge);opacity:0;visibility:hidden}
 .veil{position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 50% 55%,#fff 0 30%,#fffdf6 60%,#fff8e6);opacity:0;pointer-events:none}
@@ -50,7 +53,7 @@ h2{font-size:clamp(2.7rem,5.6vw,6rem)}
 .program .words{padding-left:var(--edge)}
 .program p.soft{margin-top:1.6rem;max-width:33ch;font-size:1.12em}
 .program picture,.program img{width:100%;display:block}
-.program img{height:min(96svh,64rem);object-fit:cover;object-position:62% 50%;mask:linear-gradient(90deg,#0000,#000 24%),linear-gradient(#0000,#000 14% 86%,#0000);mask-composite:intersect}
+.program img{height:min(calc(96*var(--h)),64rem);object-fit:cover;object-position:62% 50%;-webkit-mask:linear-gradient(90deg,#0000,#000 24%),linear-gradient(#0000,#000 14% 86%,#0000);mask:linear-gradient(90deg,#0000,#000 24%),linear-gradient(#0000,#000 14% 86%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 .names{margin-top:2.6rem;width:auto}
 .names th{font-size:clamp(1.7rem,2.3vw,2.5rem);padding:.42rem 2.2rem .42rem 0;white-space:nowrap;color:var(--royal)}
 .names td{padding:.42rem 0;vertical-align:baseline;color:var(--quiet)}
@@ -63,17 +66,17 @@ h2{font-size:clamp(2.7rem,5.6vw,6rem)}
 .class h2{max-width:11ch}
 .class p{max-width:36ch;font-size:1.12em}
 .frame{overflow:hidden;position:relative}
-.frame img{width:100%;height:min(86svh,58vw);object-fit:cover;will-change:transform;scale:1.08}
+.frame img{width:100%;height:min(calc(86*var(--h)),58vw);object-fit:cover;will-change:transform;scale:1.08}
 
 /* coaching */
-.coach{margin-top:var(--gap);position:relative;min-height:100svh;overflow:hidden}
+.coach{margin-top:var(--gap);position:relative;min-height:calc(100*var(--h));overflow:hidden}
 .coach img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
 .coach .words{position:relative;padding:clamp(4rem,13vh,8rem) var(--edge);display:grid;grid-template-columns:1fr minmax(0,24rem);gap:1rem clamp(2rem,calc(68vw - 32rem),34vw);align-items:start}
 .coach .words p:first-child{font-size:1.14em}
 .coach h2{max-width:5ch;font-size:clamp(3rem,7.4vw,8rem)}
 
 /* who */
-.who{display:grid;grid-template-columns:1.12fr 1fr;margin-top:var(--gap);background:var(--royal-deep);color:#fff;min-height:100svh}
+.who{display:grid;grid-template-columns:1.12fr 1fr;margin-top:var(--gap);background:var(--royal-deep);color:#fff;min-height:calc(100*var(--h))}
 .who img{width:100%;height:100%;object-fit:cover;object-position:34% 50%;min-height:26rem}
 .who .say{padding:clamp(4rem,12vh,8rem) var(--edge) clamp(4rem,12vh,8rem) clamp(2rem,6vw,7rem);align-self:center}
 .who h2{font-size:clamp(1.5rem,1.9vw,2rem);color:#e9d59b;letter-spacing:-.005em}
@@ -84,7 +87,7 @@ h2{font-size:clamp(2.7rem,5.6vw,6rem)}
 .basic .words{padding-left:var(--edge)}
 .basic h2{font-size:clamp(3rem,6.6vw,7.2rem);color:#07503a;letter-spacing:-.028em;line-height:.98}
 .basic p{margin:1.8rem 0 2.3rem;max-width:33ch;font-size:1.16em}
-.basic img{width:100%;height:min(98svh,66rem);object-fit:cover;object-position:52% 46%;mask:linear-gradient(90deg,#0000,#000 7%),linear-gradient(#0000,#000 9% 90%,#0000);mask-composite:intersect}
+.basic img{width:100%;height:min(calc(98*var(--h)),66rem);object-fit:cover;object-position:52% 46%;-webkit-mask:linear-gradient(90deg,#0000,#000 7%),linear-gradient(#0000,#000 9% 90%,#0000);mask:linear-gradient(90deg,#0000,#000 7%),linear-gradient(#0000,#000 9% 90%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 
 /* choose */
 .choose{padding:var(--gap) var(--edge) 0;max-width:92rem;margin-inline:auto}
@@ -108,7 +111,7 @@ h2{font-size:clamp(2.7rem,5.6vw,6rem)}
 .ask summary{font-size:1.28em}
 .ask details p{padding-top:.8rem;max-width:56ch;color:var(--quiet)}
 
-.close{margin-top:var(--gap);position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:#eef0f4}
+.close{margin-top:var(--gap);position:relative;min-height:calc(100*var(--h));display:grid;align-items:center;overflow:hidden;background:#eef0f4}
 .close img,.close canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .close div{position:relative;padding-inline:var(--edge);max-width:60vw}
 .close h2{font-size:clamp(3.2rem,7.4vw,8.4rem);letter-spacing:-.03em;line-height:.96}
@@ -146,7 +149,7 @@ footer .brand{color:#fff}
   .sky .txt,.sky .sample,.stops li{position:static;width:auto}
   .sky .txt,.sky .sample,.stops{padding-inline:1.4rem}
   .sky .txt{order:-1}.sky h2{font-size:clamp(2.5rem,11.4vw,4rem)}
-  .sky img{height:74vw;object-position:88% 50%;margin:1rem 0;mask:linear-gradient(#0000,#000 14% 86%,#0000)}
+  .sky img{height:74vw;object-position:88% 50%;margin:1rem 0;-webkit-mask:linear-gradient(#0000,#000 14% 86%,#0000);mask:linear-gradient(#0000,#000 14% 86%,#0000)}
   .stops li{padding:1rem 0;border-top:1px solid #ffffff2e;display:grid;grid-template-columns:7rem 1fr;gap:1rem;align-items:baseline}
   .stops h3{font-size:1.55rem}.stops p{margin:0;font-size:1.0625rem}
   .sky .sample{margin-top:1.2rem}
@@ -158,7 +161,7 @@ footer .brand{color:#fff}
   .top nav{gap:clamp(.8rem,4vw,1.2rem)}
   @media (max-width:400px){.top .brand img{width:7.6rem;height:auto}.top nav a{font-size:1rem}}
   .top .brand{font-size:1.65rem}
-  .arrive{--tall:min(208vw,60rem);height:calc(270svh + max(0px,var(--tall) - 100svh))}.stage{min-height:var(--tall)}
+  .arrive{--tall:min(208vw,60rem);height:calc(calc(270*var(--h)) + max(0px,var(--tall) - calc(100*var(--h))))}.stage{min-height:var(--tall)}
   .copy{top:5.3rem;translate:none;width:auto;right:var(--edge);text-align:center}
   .copy h1{font-size:clamp(3rem,14.4vw,5rem)}
   .copy p{margin:.8rem auto 1.1rem;font-size:1.0625rem;max-width:29ch}
@@ -166,7 +169,7 @@ footer .brand{color:#fff}
   .copy .btn{min-height:3.1rem;padding:.7rem 1.5rem}
   .program,.basic,.who,.ask{grid-template-columns:1fr}
   .program .words,.basic .words{padding-inline:var(--edge)}
-  .program img{height:auto;aspect-ratio:1;margin-top:1rem;mask:linear-gradient(#0000,#000 14% 86%,#0000);object-position:66% 50%}
+  .program img{height:auto;aspect-ratio:1;margin-top:1rem;-webkit-mask:linear-gradient(#0000,#000 14% 86%,#0000);mask:linear-gradient(#0000,#000 14% 86%,#0000);object-position:66% 50%}
   .names th{padding-right:1.2rem}
   .frame{margin-inline:calc(var(--edge)*-1)}
   .frame img{height:104vw}
@@ -176,7 +179,7 @@ footer .brand{color:#fff}
   .coach h2{max-width:none;font-size:clamp(2.7rem,12vw,4rem)}
   .who img{height:92vw;min-height:0}
   .who .say{padding-left:var(--edge)}
-  .basic img{height:118vw;mask:linear-gradient(#0000,#000 9% 90%,#0000);order:2}
+  .basic img{height:118vw;-webkit-mask:linear-gradient(#0000,#000 9% 90%,#0000);mask:linear-gradient(#0000,#000 9% 90%,#0000);order:2}
   .choose h2{text-align:left}
   .choose table,.choose tbody,.choose tfoot,.choose thead{display:block}
   .choose tr{display:grid;grid-template-columns:1fr 1fr}
@@ -191,11 +194,11 @@ footer .brand{color:#fff}
   .close .acts{justify-content:center;padding-bottom:3.4rem!important}
   .close img{position:static;height:auto;aspect-ratio:9/13;object-position:50% 100%}
 }
-@media (prefers-reduced-motion:reduce){.arrive{height:auto}.stage{position:relative}.inside{position:static;opacity:1;visibility:visible;padding-top:104svh;background:none}.stage{height:auto}.stage canvas,.copy{height:100svh}.copy{top:0;translate:none;display:grid;align-content:center}.frame img{scale:1}}
+@media (prefers-reduced-motion:reduce){.arrive{height:auto}.stage{position:relative}.inside{position:static;opacity:1;visibility:visible;padding-top:calc(104*var(--h));background:none}.stage{height:auto}.stage canvas,.copy{height:calc(100*var(--h))}.copy{top:0;translate:none;display:grid;align-content:center}.frame img{scale:1}}
 @media (max-height:500px) and (orientation:landscape){ /* phone held sideways */
-  .arrive{height:270svh}.stage{min-height:0}.top{padding-block:.5rem .9rem;background:linear-gradient(#f3f5f9 68%,#f3f5f900)}
+  .arrive{height:calc(270*var(--h))}.stage{min-height:0}.top{padding-block:.5rem .9rem;background:linear-gradient(#f3f5f9 68%,#f3f5f900)}
   .copy{top:57%;translate:0 -50%;left:var(--edge);right:auto;width:47vw;text-align:left}
-  .copy h1{font-size:clamp(2rem,12svh,3.2rem)}
+  .copy h1{font-size:clamp(2rem,calc(12*var(--h)),3.2rem)}
   .copy p{margin:.6rem 0 .9rem;font-size:1rem;max-width:38ch}
   .copy .acts{justify-content:flex-start}.copy .btn{min-height:2.9rem;padding:.6rem 1.4rem}
 }
@@ -227,7 +230,7 @@ footer .brand{color:#fff}
     <div class="veil"></div>
     <div class="inside"><h2><span data-fill="premium">Keyholder</span>s get<br>the whole house</h2><p>The program, the monthly class and regular private calls with Michelle Willer. It is for business owners who have done well and are asking what comes next.</p></div>
   </div>
-  <span id="premium" style="position:absolute;bottom:100svh"></span>
+  <span id="premium" style="position:absolute;bottom:calc(100*var(--h))"></span>
 </section>
 
 <section class="program" id="program">
@@ -366,7 +369,11 @@ document.querySelectorAll('[data-fill]').forEach(el => {
       box.addEventListener('click', ev => { if (ev.target === box) box.close(); });
     }
     box.querySelector('h2').textContent = (tier === 'premium' ? 'Become a ' : 'Join ') + SITE[tier];
-    box.showModal();
+    if (box.showModal) box.showModal();
+    else { // older phones
+      box.setAttribute('open', ''); box.style.cssText = 'position:fixed;top:20%;left:5%;right:5%;margin:auto;z-index:99';
+      box.querySelector('button').onclick = ev => { ev.preventDefault(); box.removeAttribute('open'); };
+    }
   }));
 })();
 
