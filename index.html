@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Membership for entrepreneurs and practitioners | New Paradigm Thinking</title>
+<meta name="claude:search" content="A membership landing page for New Paradigm Thinking with two levels, Keyholder and Basic. Visitors scroll through an opening royal blue door, a staircase, a star map of the program, the founder, a comparison and common questions. Bright white rooms with royal blue, gold and emerald. Also called the Blue Door page or membership site.">
+<link rel="icon" href="shared/logo/npt-icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="shared/logo/npt-icon.png">
+<meta name="description" content="A New Paradigm Thinking membership for entrepreneurs and practitioners with a service-based business. Keyholder has a full program and a monthly class. Basic is one call a month.">
+<link rel="stylesheet" href="shared/fonts/libre-caslon-display.css">
+<link rel="stylesheet" href="shared/fonts/hanken-grotesk.css">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+:root{--royal:#142c9c;--royal-deep:#0c1c66;--line:#dccb9d;--paper:#fdfdfc}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:400;letter-spacing:-.003em}
+h1,h2,h3,.brand,.say li,.names th{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;letter-spacing:-.018em;line-height:1.02}
+h2{font-size:clamp(2.7rem,5.6vw,6rem)}
+.soft{color:var(--quiet)}
+.btn{background:var(--royal);min-height:3.6rem;padding:.9rem 2.1rem;box-shadow:inset 0 0 0 4px var(--royal),inset 0 0 0 5px #d9bd74;letter-spacing:.005em}
+.btn:hover{background:var(--royal-deep);box-shadow:inset 0 0 0 4px var(--royal-deep),inset 0 0 0 5px #f0dca0}
+.btn.green{box-shadow:inset 0 0 0 4px var(--emerald),inset 0 0 0 5px #d9bd74}
+.btn.green:hover{box-shadow:inset 0 0 0 4px #07503a,inset 0 0 0 5px #f0dca0}
+.btn.white{background:#fff;color:var(--royal-deep);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #c9a550}
+.btn.white:hover{background:#fbf4df;box-shadow:inset 0 0 0 4px #fbf4df,inset 0 0 0 5px #c9a550}
+
+.top{position:absolute;inset:0 0 auto;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.7rem var(--edge)}
+.top nav{display:flex;gap:2.2rem}
+.top nav:last-child{justify-content:flex-end}
+.top nav a{text-decoration:none;padding:.6rem 0;font-size:1.0625rem}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.45em}
+.brand{font-size:1.9rem;text-decoration:none;letter-spacing:-.01em}
+
+/* arrival */
+.arrive{height:330svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;min-height:34rem;overflow:hidden;background:#eef0f4}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .motes{pointer-events:none;z-index:4}
+.copy{position:absolute;z-index:4;left:var(--edge);top:51%;translate:0 -50%;width:min(47vw,56rem)}
+.copy h1{font-size:clamp(3.4rem,min(7.9vw,15svh),9.2rem);line-height:.94;letter-spacing:-.03em}
+.copy p{margin:1.7rem 0 2.3rem;max-width:32ch;font-size:1.16em;color:#39415f}
+.inside{position:absolute;z-index:4;inset:0;display:grid;place-content:center;text-align:center;padding:var(--edge);opacity:0;visibility:hidden}
+.veil{position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 50% 55%,#fff 0 30%,#fffdf6 60%,#fff8e6);opacity:0;pointer-events:none}
+.inside h2{font-size:clamp(3.4rem,9.4vw,10.5rem);letter-spacing:-.035em;color:var(--royal);line-height:.95}
+.inside p{margin:1.9rem auto 0;max-width:38ch;font-size:1.22em;color:#39415f}
+
+/* program */
+.program{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);align-items:center;background:linear-gradient(#fffaf0,#fff 22%);padding-top:clamp(3rem,10vh,8rem)}
+.program .words{padding-left:var(--edge)}
+.program p.soft{margin-top:1.6rem;max-width:33ch;font-size:1.12em}
+.program picture,.program img{width:100%;display:block}
+.program img{height:min(96svh,64rem);object-fit:cover;object-position:62% 50%;mask:linear-gradient(90deg,#0000,#000 24%),linear-gradient(#0000,#000 14% 86%,#0000);mask-composite:intersect}
+.names{margin-top:2.6rem;width:auto}
+.names th{font-size:clamp(1.7rem,2.3vw,2.5rem);padding:.42rem 2.2rem .42rem 0;white-space:nowrap;color:var(--royal)}
+.names td{padding:.42rem 0;vertical-align:baseline;color:var(--quiet)}
+.names tr>*{vertical-align:baseline}
+.sample{margin-top:1.8rem}
+
+/* class */
+.class{padding:var(--gap) var(--edge) 0}
+.class .words{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem 5rem;margin-bottom:clamp(2.2rem,5vh,4rem)}
+.class h2{max-width:11ch}
+.class p{max-width:36ch;font-size:1.12em}
+.frame{overflow:hidden;position:relative}
+.frame img{width:100%;height:min(86svh,58vw);object-fit:cover;will-change:transform;scale:1.08}
+
+/* coaching */
+.coach{margin-top:var(--gap);position:relative;min-height:100svh;overflow:hidden}
+.coach img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.coach .words{position:relative;padding:clamp(4rem,13vh,8rem) var(--edge);display:grid;grid-template-columns:1fr minmax(0,24rem);gap:1rem clamp(2rem,calc(68vw - 32rem),34vw);align-items:start}
+.coach .words p:first-child{font-size:1.14em}
+.coach h2{max-width:5ch;font-size:clamp(3rem,7.4vw,8rem)}
+
+/* who */
+.who{display:grid;grid-template-columns:1.12fr 1fr;margin-top:var(--gap);background:var(--royal-deep);color:#fff;min-height:100svh}
+.who img{width:100%;height:100%;object-fit:cover;object-position:34% 50%;min-height:26rem}
+.who .say{padding:clamp(4rem,12vh,8rem) var(--edge) clamp(4rem,12vh,8rem) clamp(2rem,6vw,7rem);align-self:center}
+.who h2{font-size:clamp(1.5rem,1.9vw,2rem);color:#e9d59b;letter-spacing:-.005em}
+.say li{font-size:clamp(2.1rem,3.9vw,4.3rem);line-height:1.06;margin-top:clamp(1.6rem,4.4vh,3rem);max-width:13em;text-wrap:balance}
+
+/* basic */
+.basic{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;padding-top:var(--gap)}
+.basic .words{padding-left:var(--edge)}
+.basic h2{font-size:clamp(3rem,6.6vw,7.2rem);color:#07503a;letter-spacing:-.028em;line-height:.98}
+.basic p{margin:1.8rem 0 2.3rem;max-width:33ch;font-size:1.16em}
+.basic img{width:100%;height:min(98svh,66rem);object-fit:cover;object-position:52% 46%;mask:linear-gradient(90deg,#0000,#000 7%),linear-gradient(#0000,#000 9% 90%,#0000);mask-composite:intersect}
+
+/* choose */
+.choose{padding:var(--gap) var(--edge) 0;max-width:92rem;margin-inline:auto}
+.choose h2{text-align:center}
+.choose table{margin-top:clamp(2.6rem,7vh,5rem);table-layout:fixed}
+.choose thead th{font-family:"Libre Caslon Display",serif;font-size:clamp(2.3rem,4.4vw,4.6rem);letter-spacing:-.025em;line-height:1;padding:2.6rem 2.4rem 1.8rem}
+.choose .p{background:var(--royal-deep);color:#fff}
+.choose thead .p{box-shadow:inset 0 6px #d2ae5b}
+.choose thead .b{color:#07503a}
+.choose tbody th,.choose tbody td{padding:1.15rem 2.4rem;border-top:1px solid var(--line)}
+.choose tbody .p{border-top-color:#ffffff2b}
+.choose tbody th{padding-left:0;color:var(--quiet)}
+.choose tfoot td{padding:2rem 2.4rem 2.8rem;border-top:1px solid var(--line)}
+.choose tfoot td:first-child{border:0}
+.choose tfoot .p{border-top-color:#ffffff2b}
+.none{color:#697190}
+
+.ask{padding:var(--gap) var(--edge) 0;display:grid;grid-template-columns:1fr 1.6fr;gap:2rem 7vw;max-width:92rem;margin-inline:auto}
+.ask h2{font-size:clamp(2.4rem,4vw,4.3rem)}
+.ask details{padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.ask summary{font-size:1.28em}
+.ask details p{padding-top:.8rem;max-width:56ch;color:var(--quiet)}
+
+.close{margin-top:var(--gap);position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:#eef0f4}
+.close img,.close canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.close div{position:relative;padding-inline:var(--edge);max-width:60vw}
+.close h2{font-size:clamp(3.2rem,7.4vw,8.4rem);letter-spacing:-.03em;line-height:.96}
+.close .acts{margin-top:2.6rem}
+footer{padding:2.4rem var(--edge);display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between;align-items:baseline;background:var(--royal-deep);color:#e6eaff;font-size:1rem}
+footer .brand{color:#fff}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:3rem 8vw;align-items:center;padding:var(--gap) var(--edge) 0;max-width:92rem;margin-inline:auto}
+.about img{width:min(100%,23rem);height:auto;justify-self:center}
+.about h2{font-size:clamp(2.6rem,5vw,5.2rem);margin-bottom:1.6rem}
+.about p{max-width:44ch;font-size:1.12em}.about p+p{margin-top:1rem}
+
+.map{padding:clamp(3rem,9vh,7rem) var(--edge) 0}
+.sky{--m:clamp(8px,.9vw,14px);position:relative;color:#fff;background:#0c1f86;border-radius:50% 50% 0 0/15% 15% 0 0;overflow:hidden;box-shadow:0 0 0 var(--m) #fff,0 0 0 calc(var(--m) + 2px) #c9a550,0 26px 60px 10px #1a2a6a24}
+.sky img{display:block;width:100%;height:auto;aspect-ratio:1.8;object-fit:cover}
+.sky .txt{position:absolute;left:6%;top:15%;width:min(44%,42rem)}
+.sky h2{font-size:clamp(2.6rem,4.9vw,5.6rem)}
+.sky .txt p{margin-top:1.3rem;max-width:34ch;color:#e3e9ff;font-size:1.12em}
+.stops{list-style:none;margin:0;padding:0}
+.stops li{position:absolute;left:calc(var(--x)*1% - 1.4vw);top:calc(var(--y)*1% + 3.6vw);width:16.4%}
+.stops h3{font-size:clamp(1.55rem,2.2vw,2.5rem);color:#f5e2ab}
+.stops p{font-size:clamp(1rem,1.1vw,1.15rem);line-height:1.42;margin-top:.4rem;color:#e3e9ff}
+.sky .sample{position:absolute;right:5%;bottom:1.5rem;color:#f0dda6;margin:0}
+.photo{--m:clamp(8px,.9vw,14px);margin:0;width:min(100%,25rem);aspect-ratio:4/5;justify-self:center;border-radius:50% 50% 0 0/40% 40% 0 0;overflow:hidden;background:#dbe4fb;box-shadow:0 0 0 var(--m) #fff,0 0 0 calc(var(--m) + 2px) #c9a550,0 26px 60px 10px #1a2a6a24}
+.about .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:67% 50%}
+.said{padding:var(--gap) var(--edge) 0;max-width:92rem;margin-inline:auto}
+.said h2{font-size:clamp(2.6rem,5vw,5.2rem);margin-bottom:clamp(2rem,5vh,3.4rem)}
+.said ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(1rem,1.6vw,1.6rem)}
+.said li{background:#f2f5fd;padding:clamp(1.8rem,3vw,3.2rem);display:grid;align-content:end;gap:.7rem;min-height:12rem;color:var(--quiet)}
+.said li:first-child{grid-row:span 2;min-height:26rem}
+.said .q{font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(1.6rem,2vw,2.2rem);line-height:1.15;color:var(--royal)}
+.said li:first-child .q{font-size:clamp(2rem,3.6vw,3.9rem);line-height:1.05}
+@media (max-width:820px){
+  .map{padding-inline:calc(var(--edge)*.7)}
+  .sky{border-radius:50% 50% 0 0/8% 8% 0 0;display:flex;flex-direction:column;padding:5.6rem 0 2.4rem}
+  .sky .txt,.sky .sample,.stops li{position:static;width:auto}
+  .sky .txt,.sky .sample,.stops{padding-inline:1.4rem}
+  .sky .txt{order:-1}.sky h2{font-size:clamp(2.5rem,11.4vw,4rem)}
+  .sky img{height:74vw;object-position:88% 50%;margin:1rem 0;mask:linear-gradient(#0000,#000 14% 86%,#0000)}
+  .stops li{padding:1rem 0;border-top:1px solid #ffffff2e;display:grid;grid-template-columns:7rem 1fr;gap:1rem;align-items:baseline}
+  .stops h3{font-size:1.55rem}.stops p{margin:0;font-size:1.0625rem}
+  .sky .sample{margin-top:1.2rem}
+  .photo{width:min(100%,19rem)}
+  .said ul{grid-template-columns:1fr}.said li:first-child{min-height:16rem}
+  .about{grid-template-columns:1fr}
+  .top{grid-template-columns:auto 1fr;padding-block:1.1rem}
+  .top nav:first-child,.top .wide{display:none}
+  .top nav{gap:clamp(.8rem,4vw,1.2rem)}
+  @media (max-width:400px){.top .brand img{width:7.6rem;height:auto}.top nav a{font-size:1rem}}
+  .top .brand{font-size:1.65rem}
+  .arrive{--tall:min(208vw,60rem);height:calc(270svh + max(0px,var(--tall) - 100svh))}.stage{min-height:var(--tall)}
+  .copy{top:5.3rem;translate:none;width:auto;right:var(--edge);text-align:center}
+  .copy h1{font-size:clamp(3rem,14.4vw,5rem)}
+  .copy p{margin:.8rem auto 1.1rem;font-size:1.0625rem;max-width:29ch}
+  .copy .acts{justify-content:center;gap:.2rem 1.4rem}
+  .copy .btn{min-height:3.1rem;padding:.7rem 1.5rem}
+  .program,.basic,.who,.ask{grid-template-columns:1fr}
+  .program .words,.basic .words{padding-inline:var(--edge)}
+  .program img{height:auto;aspect-ratio:1;margin-top:1rem;mask:linear-gradient(#0000,#000 14% 86%,#0000);object-position:66% 50%}
+  .names th{padding-right:1.2rem}
+  .frame{margin-inline:calc(var(--edge)*-1)}
+  .frame img{height:104vw}
+  .coach{min-height:0;display:block}
+  .coach img{position:static;height:76vw;object-position:50% 100%}
+  .coach .words{grid-template-columns:1fr;padding:2rem var(--edge) 0}
+  .coach h2{max-width:none;font-size:clamp(2.7rem,12vw,4rem)}
+  .who img{height:92vw;min-height:0}
+  .who .say{padding-left:var(--edge)}
+  .basic img{height:118vw;mask:linear-gradient(#0000,#000 9% 90%,#0000);order:2}
+  .choose h2{text-align:left}
+  .choose table,.choose tbody,.choose tfoot,.choose thead{display:block}
+  .choose tr{display:grid;grid-template-columns:1fr 1fr}
+  .choose colgroup,.choose thead td,.choose tfoot td:first-child{display:none}
+  .choose tbody th{grid-column:1/-1;padding:1rem calc(50% + .3rem) .3rem 1.1rem;border:0;font-size:1rem;text-wrap:balance;background:linear-gradient(90deg,var(--royal-deep) 50%,#0000 50%);color:#cfd7ff}
+  .choose tbody td{border:0!important;padding:0 1.1rem 1rem}
+  .choose thead th{padding:1.7rem 1.1rem .8rem}
+  .choose tfoot td{padding:1.2rem .8rem 1.4rem;border:0}
+  .choose .btn{padding-inline:.8rem;width:100%}
+  .close{min-height:0;display:block;text-align:center;padding-top:4.5rem}
+  .close div{max-width:none}
+  .close .acts{justify-content:center;padding-bottom:3.4rem!important}
+  .close img{position:static;height:auto;aspect-ratio:9/13;object-position:50% 100%}
+}
+@media (prefers-reduced-motion:reduce){.arrive{height:auto}.stage{position:relative}.inside{position:static;opacity:1;visibility:visible;padding-top:104svh;background:none}.stage{height:auto}.stage canvas,.copy{height:100svh}.copy{top:0;translate:none;display:grid;align-content:center}.frame img{scale:1}}
+@media (max-height:500px) and (orientation:landscape){ /* phone held sideways */
+  .arrive{height:270svh}.stage{min-height:0}.top{padding-block:.5rem .9rem;background:linear-gradient(#f3f5f9 68%,#f3f5f900)}
+  .copy{top:57%;translate:0 -50%;left:var(--edge);right:auto;width:47vw;text-align:left}
+  .copy h1{font-size:clamp(2rem,12svh,3.2rem)}
+  .copy p{margin:.6rem 0 .9rem;font-size:1rem;max-width:38ch}
+  .copy .acts{justify-content:flex-start}.copy .btn{min-height:2.9rem;padding:.6rem 1.4rem}
+}
+@media (min-width:600px) and (max-width:820px) and (orientation:portrait){ /* upright tablet: keep the words above the door */
+  .copy h1{font-size:clamp(2.8rem,7.5vw,3.85rem)}.copy p{max-width:54ch}
+}
+.pricenote{text-align:center;margin-top:1.6rem}
+@media (max-width:820px){.choose tfoot .btn{display:block;width:100%;max-width:100%;padding:.75rem .5rem;font-size:1rem;line-height:1.25;white-space:normal;text-align:center}@media (max-width:599px){.copy p{max-width:34ch}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#program">Skip to the program</a>
+<header class="top">
+  <nav aria-label="Memberships"><a href="#premium" data-fill="premium">Keyholder</a><a href="#basic" data-fill="basic">Basic</a></nav>
+  <a class="brand" href="#top"><img src="shared/logo/npt-logo.svg" width="659" height="152" alt="New Paradigm Thinking"></a>
+  <nav aria-label="Decide"><a href="#about"><span class="wide">Meet </span>Michelle</a><a href="#choose">Compare</a></nav>
+</header>
+
+<main>
+<section class="arrive" id="top">
+  <div class="stage">
+    <canvas class="film" role="img" aria-label="A royal blue door with brass fittings opens onto a row of sunlit arches"></canvas>
+    <canvas class="motes" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h1>Open the door to what’s next</h1>
+      <p>The <span data-fill="premium">Keyholder</span> membership is a full program and a monthly class with Michelle Willer, for entrepreneurs and practitioners with a service-based business.</p>
+      <div class="acts"><a class="btn" href="#premium">See what’s inside</a><a class="quiet" href="#basic">Start smaller</a></div>
+    </div>
+    <div class="veil"></div>
+    <div class="inside"><h2><span data-fill="premium">Keyholder</span>s get<br>the whole house</h2><p>The program, the monthly class and regular private calls with Michelle Willer. It is for business owners who have done well and are asking what comes next.</p></div>
+  </div>
+  <span id="premium" style="position:absolute;bottom:100svh"></span>
+</section>
+
+<section class="program" id="program">
+  <div class="words">
+    <h2>A program you climb step by step</h2>
+    <p class="soft">The full program is included, and Michelle leads it. You get clear first, then focused, and new ideas have room to come.</p>
+  </div>
+  <img src="images/stairs.webp" width="1600" height="1100" alt="A curved white staircase with a royal blue runner and brass handrails">
+</section>
+
+<section class="map" id="map">
+  <div class="sky">
+    <img src="images/path.webp" width="1800" height="1000" loading="lazy" alt="A gold line of stars climbing across a deep blue enamel sky">
+    <div class="txt"><h2>From the top, you see the way</h2><p>Set your course first. After that, each month builds on the last.</p></div>
+    <ol class="stops">
+      <li style="--x:7.2;--y:74"><h3>Clarity</h3><p>Where you are, and where you want to be</p></li>
+      <li style="--x:37.3;--y:65.8"><h3>Plan</h3><p>The steps that take you there</p></li>
+      <li style="--x:64.8;--y:53.9"><h3>Focus</h3><p>Time for the work only you can do</p></li>
+      <li style="--x:83.5;--y:38.2"><h3>Innovation</h3><p>New ways to think and to do business</p></li>
+    </ol>
+    <p class="sample">Based on New Paradigm Thinking’s approach. The final outline is to be confirmed.</p>
+  </div>
+</section>
+<section class="about" id="about">
+  <!-- PHOTO: to change it, save a new picture over images/michelle.jpg -->
+  <figure class="photo"><img src="images/michelle.jpg" width="800" height="533" loading="lazy" alt="Michelle Willer at a podium, speaking into a microphone in a dark blue dress"></figure>
+  <div><h2>Meet Michelle Willer</h2><p>Michelle founded New Paradigm Thinking in Toronto in 2010, and personally leads the program, the classes and the calls.</p><p>Michelle is a certified coach and an international business consultant. The company’s programs bring coaching, consulting and mentorship together.</p></div>
+</section>
+<section class="class" id="class">
+  <div class="words"><h2>A class every month</h2><p class="soft">Take a seat every month. Michelle teaches each class, on one subject about you and your business, and gives it the time it needs.</p></div>
+  <div class="frame"><img data-drift src="images/circle.webp" width="1600" height="1100" loading="lazy" alt="Twelve velvet chairs in blue and green, seen from above, in a circle around a gold star set in marble"></div>
+</section>
+
+<section class="coach">
+  <img src="images/chairs.webp" width="1600" height="1100" loading="lazy" alt="A blue and a green velvet chair facing each other in a sunlit white room">
+  <div class="words"><h2>A room for two</h2><div><p>As a <span data-fill="premium">Keyholder</span>, you have regular private calls with Michelle, for the business questions you want to ask one-on-one.</p></div></div>
+</section>
+
+<section class="who">
+  <img src="images/key.webp" width="1600" height="1000" loading="lazy" alt="A brass key with a green tassel in the lock of the blue door">
+  <div class="say"><h2>The key is yours if</h2>
+  <ul><li>You run your own practice or business, and you want more from it.</li><li>You will keep time for this each month.</li><li>You will look honestly at what holds you back.</li></ul></div>
+</section>
+
+<section class="said" id="said">
+  <h2>In their own words</h2>
+  <!-- TESTIMONIALS: put the client's words in the first line and their name in the second. -->
+  <ul>
+    <li><p class="q">Testimonial to come</p><p>Client name, type of business</p></li>
+    <li><p class="q">Testimonial to come</p><p>Client name, type of business</p></li>
+    <li><p class="q">Testimonial to come</p><p>Client name, type of business</p></li>
+  </ul>
+</section>
+<section class="basic" id="basic">
+  <div class="words">
+    <h2>Not ready to deep dive yet?</h2>
+    <p class="soft">Start at the window. <span data-fill="basic">Basic</span> membership is one call a month with Michelle. Step out of the daily work, look at where you are going, and decide about the rest later.</p>
+    <button class="btn green" data-join="basic">Start with <span data-fill="basic">Basic</span></button>
+  </div>
+  <img src="images/window.webp" width="1600" height="1100" loading="lazy" alt="An arched window with open green shutters and a clear morning sky">
+</section>
+
+<section class="choose" id="choose">
+  <h2>Choose how far in you go</h2>
+  <table>
+    <colgroup><col style="width:26%"><col style="width:41%"><col></colgroup>
+    <thead><tr><td></td><th scope="col" class="p" data-fill="premium">Keyholder</th><th scope="col" class="b" data-fill="basic">Basic</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The program</th><td class="p">Full program</td><td class="none">Not included</td></tr>
+      <tr><th scope="row">Monthly class</th><td class="p">Every month</td><td class="none">Not included</td></tr>
+      <tr><th scope="row">Private calls with Michelle</th><td class="p">Regular calls</td><td class="none">Not included</td></tr>
+      <tr><th scope="row">Monthly call</th><td class="p">Every month</td><td>Every month</td></tr>
+      <tr><th scope="row">Price</th><td class="p" data-fill="premiumPrice">$249 a month</td><td data-fill="basicPrice">$49 a month</td></tr>
+    </tbody>
+    <tfoot><tr><td></td><td class="p"><button class="btn white" data-join="premium">Become a <span data-fill="premium">Keyholder</span></button></td><td><button class="btn green" data-join="basic">Join <span data-fill="basic">Basic</span></button></td></tr></tfoot>
+  </table>
+  <p class="sample pricenote" data-fill="priceNote">Sample prices. The final prices are still to come.</p>
+</section>
+
+<section class="ask">
+  <h2>Before you decide</h2>
+  <div>
+    <details open><summary>Which one should I choose?</summary><p>Choose <span data-fill="premium">Keyholder</span> if you want a program to follow and a class to work in. Choose Basic if one call a month is enough for now.</p></details>
+    <details><summary>Who is it for?</summary><p>Entrepreneurs, and working practitioners who run their own service-based business.</p></details>
+    <details><summary>What if I don’t feel ready?</summary><p>That is common, even among very capable people. Basic lets you start small, with one call a month.</p></details>
+    <details><summary>How is a class different from a call?</summary><p>The class is part of the <span data-fill="premium">Keyholder</span> membership and goes deep into one subject. The call is the lighter monthly meeting, and both memberships include it.</p></details>
+    <details><summary>Can I start with Basic and move up?</summary><p>Yes, at any time. You pay only the difference that month.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes. This is a membership, so it runs until you cancel.</p></details>
+  </div>
+</section>
+
+<section class="close">
+  <picture><source media="(max-width:820px)" srcset="images/tall-08.webp"><img src="images/wide-08.webp" loading="lazy" alt=""></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div><h2>The door<br>is open</h2><div class="acts" style="padding:0;max-width:none"><button class="btn" data-join="premium">Become a <span data-fill="premium">Keyholder</span></button><button class="btn green" data-join="basic">Start with <span data-fill="basic">Basic</span></button></div></div>
+</section>
+</main>
+<footer><img class="flogo" src="shared/logo/npt-logo-light.svg" width="659" height="152" alt="New Paradigm Thinking"><p>Business consulting and coaching<br>Toronto, Canada</p><p><a href="mailto:info@newparadigmthinking.ca" data-fill="contact">info@newparadigmthinking.ca</a></p></footer>
+
+<script>
+/* ------------------------------------------------------------------
+   EDIT HERE. These words appear throughout this page.
+   Change them once and the whole page follows.
+------------------------------------------------------------------- */
+const SITE = {
+  premium: 'Keyholder',          // the top tier's name
+  basic: 'Basic',
+  premiumPrice: '$249 a month',  // SAMPLE numbers: replace both prices
+  basicPrice: '$49 a month',
+  priceNote: 'Sample prices. The final prices are still to come.',   // set to '' once the prices are real
+  contact: 'info@newparadigmthinking.ca',   // email or phone, shown at the foot of every page
+  premiumLink: '',               // checkout links; empty shows a short note instead
+  basicLink: ''
+};
+
+document.querySelectorAll('[data-fill]').forEach(el => {
+  const v = SITE[el.dataset.fill];
+  if (v) el.textContent = v;
+  if (v === '') el.hidden = true;
+  if (v && el.dataset.fill === 'contact' && el.href) el.href = 'mailto:' + v;
+});
+
+/* Join buttons: go to checkout when a link is set, otherwise say so. */
+(() => {
+  let box;
+  document.querySelectorAll('[data-join]').forEach(b => b.addEventListener('click', e => {
+    const tier = b.dataset.join, link = SITE[tier + 'Link'];
+    if (link) { location.href = link; return; }
+    e.preventDefault();
+    if (!box) {
+      box = document.createElement('dialog');
+      box.className = 'note';
+      box.setAttribute('aria-labelledby', 'note-title');
+      box.innerHTML = '<h2 id="note-title"></h2><p>This is a design preview, so sign-up is not connected yet. This button will open your checkout page.</p><form method="dialog"><button class="btn">Back to the page</button></form>';
+      document.body.append(box);
+      box.addEventListener('click', ev => { if (ev.target === box) box.close(); });
+    }
+    box.querySelector('h2').textContent = (tier === 'premium' ? 'Become a ' : 'Join ') + SITE[tier];
+    box.showModal();
+  }));
+})();
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp01 = v => Math.min(1, Math.max(0, v));
+
+/* Where this page's folder really is. File viewers can serve pictures from their own address, so take it from the logo. */
+const ROOT = (() => { const i = document.querySelector('.brand img'), t = 'shared/logo/npt-logo.svg'; return i && i.src.endsWith(t) ? i.src.slice(0, -t.length) : ''; })();
+
+/* Gold motes with a slow glint. Draws only while its canvas is on screen. */
+function sparkle(canvas, o = {}) {
+  const c = canvas.getContext('2d'), n = o.count || 50, rise = o.rise ?? 8;
+  const tones = o.tones || ['#c9a24a', '#e6cf8f', '#a8823a'];
+  let w, h, on = false, raf;
+  const R = Math.random;
+  const dots = Array.from({ length: n }, () => ({ x: R(), y: R(), r: .5 + R() * R() * 2.4, p: R() * 6.28, s: .4 + R() * .9, d: .3 + R() * .7, t: tones[R() * tones.length | 0] }));
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 1.5), b = canvas.getBoundingClientRect(); w = canvas.offsetWidth || b.width; h = canvas.offsetHeight || b.height; canvas.width = w * k; canvas.height = h * k; c.setTransform(k, 0, 0, k, 0, 0); };
+  const draw = ms => {
+    const t = ms / 1000; c.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      const y = ((d.y * h - t * rise * d.d) % h + h) % h, x = d.x * w + Math.sin(t * .3 * d.s + d.p) * 14 * d.d;
+      const g = Math.pow(.5 + .5 * Math.sin(t * d.s + d.p), 4);
+      c.globalAlpha = (.22 + .78 * g) * (o.alpha ?? 1); c.fillStyle = d.t;
+      c.beginPath(); c.arc(x, y, d.r * (.7 + g * .5), 0, 6.3); c.fill();
+      if (d.r > 1.3 && g > .45) { const L = d.r * 7 * g; c.beginPath(); c.moveTo(x, y - L); c.quadraticCurveTo(x, y, x + L, y); c.quadraticCurveTo(x, y, x, y + L); c.quadraticCurveTo(x, y, x - L, y); c.quadraticCurveTo(x, y, x, y - L); c.fill(); }
+    }
+    c.globalAlpha = 1;
+    if (on && !calm) raf = requestAnimationFrame(draw);
+  };
+  size(); addEventListener('resize', () => { size(); if (calm) draw(4000); });
+  if (calm) { draw(4000); return; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; raf = requestAnimationFrame(draw); } else if (!e.isIntersecting) { on = false; cancelAnimationFrame(raf); } }).observe(canvas);
+}
+
+/* Calls fn(progress 0..1) as a tall section scrolls through the window. */
+function scrub(track, fn) {
+  let due = false;
+  const run = () => { due = false; const b = track.getBoundingClientRect(); fn(clamp01(-b.top / Math.max(1, b.height - innerHeight)), b); };
+  const ask = () => { if (!due) { due = true; requestAnimationFrame(run); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); run();
+}
+
+/* Adds .seen once when an element first comes into view. */
+{
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .25 });
+  document.querySelectorAll('[data-see]').forEach(el => io.observe(el));
+}
+
+/* Plays numbered pictures on a canvas as you scroll. draw(0..1) shows that point.
+   warp(a, p) returns [zoom, x, y] to move picture a to point p, so the walk stays smooth between pictures. */
+function sequence(canvas, { path, count, fit = 'cover', warp = () => [1, 0, 0], focus = () => [.5, .5] }) {
+  const c = canvas.getContext('2d'), pics = []; let at = 0, w = 0, h = 0;
+  const ok = i => pics[i] && pics[i].complete && pics[i].naturalWidth;
+  const near = i => { for (let d = 0; d < count; d++) { if (ok(i - d)) return pics[i - d]; if (ok(i + d)) return pics[i + d]; } };
+  const put = (im, a, p) => { const [k, ox, oy] = warp(a, p); const s = (fit === 'cover' ? Math.max : Math.min)(w / im.naturalWidth, h / im.naturalHeight), W = im.naturalWidth * s, H = im.naturalHeight * s, [fx, fy] = focus(p); const L = Math.max(W, H); c.drawImage(im, (w - W) * fx + W / 2 + ox * L - W * k / 2, (h - H) * fy + H / 2 + oy * L - H * k / 2, W * k, H * k); };
+  const draw = p => { at = p; if (!w) return; const a = near(Math.floor(p * (count - 1) + .001)); if (!a) return; c.clearRect(0, 0, w, h); put(a, pics.indexOf(a) / (count - 1), p); };
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth * k; h = canvas.clientHeight * k; canvas.width = w; canvas.height = h; c.imageSmoothingQuality = 'high'; draw(at); };
+  const load = i => { const im = new Image(); im.onload = () => { if (Math.abs(i - at * (count - 1)) < 2 || i === 0) draw(at); }; im.src = ROOT + path(i); pics[i] = im; };
+  load(0); if (!calm) { const rest = () => { for (let s = 4; s >= 1; s >>= 1) for (let i = s; i < count; i += s) if (!pics[i]) load(i); }; pics[0].complete ? rest() : pics[0].addEventListener('load', rest, { once: true }); }
+  size(); addEventListener('resize', size); return draw;
+}
+</script>
+<script>
+{
+  const tall = innerWidth < 821 && innerHeight > innerWidth, count = tall ? 26 : 32, two = i => String(i).padStart(2, '0');
+  const stage = document.querySelector('.stage'), copy = stage.querySelector('.copy'), inside = stage.querySelector('.inside'), veil = stage.querySelector('.veil'), motes = stage.querySelector('.motes');
+  /* The camera's path, as it was filmed: used to keep the walk smooth between pictures. */
+  const cam = p => { const t = clamp01((p - .12) / .88), w = t * t * (3 - 2 * t); return tall ? { w, x: 0, y: -5.2 + 5.9 * w, s: .17 * (1 - w) } : { w, x: -1.5 * (1 - w), y: -5.9 + 6.7 * w, s: -.012 * (1 - w) }; };
+  const warp = (a, p) => { const A = cam(a), T = cam(p), Y = 4.2 * T.w * T.w, k = (Y - A.y) / (Y - T.y); return [k, (tall ? 30 : 34) / 36 * (A.x - T.x) / (Y - T.y), T.s - k * A.s]; };
+  const draw = sequence(stage.querySelector('.film'), { path: i => `images/${tall ? 'tall' : 'wide'}-${two(i)}.webp`, count, warp, focus: p => tall ? [.5, 1 - p * .5] : [1 - .5 * p, .62] });
+  sparkle(motes, { count: tall ? 34 : 60, rise: 9, alpha: .9 }); sparkle(document.querySelector('.close canvas'), { count: 46, rise: 9 });
+  if (!calm) scrub(document.querySelector('.arrive'), p => {
+    draw(clamp01(p / .74));
+    const out = clamp01((p - .1) / .16), white = clamp01((p - .56) / .16), text = clamp01((p - .68) / .1);
+    copy.style.opacity = 1 - out; copy.style.transform = `translateY(${-out * 40}px)`; copy.style.visibility = out === 1 ? 'hidden' : '';
+    veil.style.opacity = white; inside.style.opacity = text; inside.style.visibility = text ? 'visible' : 'hidden'; inside.style.transform = `translateY(${(1 - text) * 36}px)`;
+    motes.style.transform = `scale(${1 + p * 1.3})`;
+  });
+  if (!calm) document.querySelectorAll('[data-drift]').forEach(im => { const go = () => { const b = im.parentElement.getBoundingClientRect(); if (b.bottom > -80 && b.top < innerHeight + 80) im.style.transform = `translateY(${((b.top + b.height / 2) / innerHeight - .5) * -3.4}%)`; }; addEventListener('scroll', () => requestAnimationFrame(go), { passive: true }); go(); });
+}
+</script>
+</body>
+</html>
